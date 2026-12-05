@@ -1,19 +1,53 @@
 # Hotel Room Availability System
-This is a Java-based system that creates a tracker for hotel systems to check whether a preferred room is available. This is made possible by using the four principles of OOP.
 
-Java OOP project with real-time room status updates for guests and hotel staff.
+A Java 17 console application for checking room availability, creating bookings, and managing guest check-in/check-out. The project demonstrates the four core principles of object-oriented programming (OOP).
 
-Structure:
+## Requirements
 
-model/ Room (abstract), StandardRoom, DeluxeRoom, SuiteRoom, User (abstract), Guest, Staff, Booking, Bookable, enums
-service/ Hotel, AvailabilityNotifier, AvailabilityListener (Observer pattern)
-ui/ Main (console demo)
-OOP concepts
+- JDK 17 or newer
+- Apache Maven 3.8 or newer
+- Visual Studio Code with Microsoft's Extension Pack for Java
 
-Encapsulation: private fields with controlled access (Room, Booking, User)
+## Run in VS Code
 
-Inheritance: StandardRoom/DeluxeRoom/SuiteRoom extend Room; Guest/Staff extend User
+1. Install JDK 17 or newer and confirm `java -version` works in the VS Code terminal.
+2. Install the Extension Pack for Java.
+3. Open this repository's root folder (the folder containing pom.xml) in VS Code.
+4. Allow VS Code to import the Maven project.
+5. Open Main.java and choose Run, or use Run and Debug and select Run Hotel Room Availability System.
 
-Abstraction: abstract Room and User, interfaces Bookable and AvailabilityListener
+## Run from the terminal
 
-Polymorphism: each room type overrides calculateRate()
+Run these commands from the repository root:
+
+```bash
+mvn clean compile
+mvn exec:java
+```
+
+Check your installations with `java -version` and `mvn -version`. If Maven is not recognized, install Apache Maven and reopen the terminal.
+
+## Features
+
+- List rooms and current room status
+- Search by check-in/check-out dates, room type, and guest capacity
+- Create and cancel bookings
+- Check guests in and out
+- Mark rooms ready after housekeeping
+
+Use dates in YYYY-MM-DD format. The check-out date must be later than the check-in date.
+
+## OOP principles
+
+- Encapsulation: private fields with controlled access in Room, Booking, and User.
+- Abstraction: Room and User are abstract classes; Bookable defines an availability contract.
+- Inheritance: room types extend Room; Guest and Staff extend User.
+- Polymorphism: each room subtype overrides calculateRate().
+
+## Project note
+
+This is an educational in-memory prototype. Room and booking data reset when the application exits; persistent database storage is not implemented.
+
+## Source layout
+
+The Java files currently declare package `com.hotel` and are stored at the repository root. Maven is configured to compile those root-level source files so the project can be built without changing the existing class files.
