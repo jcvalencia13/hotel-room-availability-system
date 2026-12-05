@@ -1,0 +1,3 @@
+package com.hotel;
+
+public enum BookingStatus { CONFIRMED, CHECKED_IN, CHECKED_OUT, CANCELLED }
